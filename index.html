@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click to Death</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        color: #333;
+        text-align: center;
+        padding: 50px;
+    }
+    #clickButton {
+        padding: 20px 40px;
+        font-size: 1.5em;
+        color: #fff;
+        background-color: #3f51b5;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #clickButton:hover {
+        background-color: #303f9f;
+    }
+    #counter {
+        font-size: 2em;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+<h1>Click to Death</h1>
+<h2>Click the button 5000 times to win!</h2>
+<button id="clickButton" onclick="incrementCounter()">Click me</button>
+<p id="counter">Clicks: 0</p>
+<p id="result"></p>
+
+<script>
+let count = 0;
+const target = 5000;
+
+function incrementCounter() {
+    count++;
+    document.getElementById('counter').textContent = `Clicks: ${count}`;
+    if (count >= target) {
+        document.getElementById('result').textContent = 'Congratulations, you survived the Click to Death!';
+        document.getElementById('clickButton').disabled = true;
+    }
+}
+</script>
+</body>
+</html>
